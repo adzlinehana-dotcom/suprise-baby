@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Baby Akif ᥫ᭡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+  margin:0;
+  padding:0;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:#0a0a0a;
+  color:#f1f1f1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:10px;
+}
+
+/* BACKGROUND */
+.bg-gradient{
+  position:fixed; inset:0;
+  background:linear-gradient(135deg,#0a0a0a,#111111,#1b1b1b,#111111);
+  background-size:400% 400%;
+  animation:bgFlow 25s ease infinite;
+  z-index:-5;
+}
+@keyframes bgFlow{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+.bg-blobs span{
+  position:absolute;
+  width:400px; height:400px;
+  background:radial-gradient(circle,#ffffff20,transparent 65%);
+  filter:blur(50px);
+  animation:blobMove 35s infinite ease-in-out;
+  z-index:-4;
+}
+.bg-blobs span:nth-child(1){ top:-120px; left:-120px; }
+.bg-blobs span:nth-child(2){ bottom:-160px; right:-140px; animation-duration:45s; }
+.bg-blobs span:nth-child(3){ top:35%; right:-200px; animation-duration:55s; }
+@keyframes blobMove{
+  0%,100%{transform:translate(0,0);}
+  50%{transform:translate(60px,-40px);}
+}
+.bg-noise{
+  position:fixed; inset:0;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,0.008),rgba(255,255,255,0.008) 1px,transparent 1px,transparent 2px);
+  opacity:0.12; pointer-events:none; z-index:-1;
+}
+
+/* CONTAINER */
+.container{width:100%; max-width:500px; text-align:center; position:relative; z-index:5;}
+.screen{display:none; animation:fade 1s ease;}
+.screen.active{display:block;}
+
+h1,h2{font-weight:400; text-shadow:0 0 15px #ffffff30;}
+p{line-height:1.6; opacity:0.9;}
+
+/* BUTTON */
+button{
+  margin-top:20px;
+  padding:12px 36px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ffffff20,#ffffff08);
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.4s;
+  box-shadow:0 0 15px #ffffff25;
+}
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 30px #ffffff50;
+}
+
+/* BREATHING */
+.breathe-animation{margin:20px auto; position:relative; width:120px; height:120px;}
+.circle{width:100%; height:100%; border-radius:50%; background:rgba(255,255,255,0.2); animation:breathPulse 4s ease-in-out infinite;}
+.breath-text{position:absolute; width:100%; text-align:center; top:50%; transform:translateY(-50%); font-size:20px;}
+@keyframes breathPulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.5);}}
+
+/* VIDEO */
+.fun-video{width:100%; border-radius:12px; box-shadow:0 0 25px rgba(255,255,255,0.2); margin:20px 0;}
+
+/* HEARTS */
+.heart-bg{position:absolute; inset:0; pointer-events:none; z-index:-3;}
+.heart{
+  position:absolute; width:16px; height:16px; background:pink;
+  transform:rotate(-45deg); border-radius:12px 12px 0 0;
+  animation:floatHeart linear infinite;
+}
+.heart:before,.heart:after{
+  content:''; position:absolute; width:16px; height:16px; background:pink; border-radius:50%;
+}
+.heart:before{top:-8px; left:0;}
+.heart:after{left:8px; top:0;}
+@keyframes floatHeart{
+  0%{transform:translateY(0) rotate(-45deg); opacity:0;}
+  10%{opacity:1;}
+  100%{transform:translateY(-400px) rotate(-45deg); opacity:0;}
+}
+
+/* SPARKLES */
+.sparkle{
+  position:absolute; width:6px; height:6px;
+  background:white; border-radius:50%;
+  box-shadow:0 0 10px white;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+  0%{opacity:0.4; transform:scale(0.6);}
+  100%{opacity:1; transform:scale(1);}
+}
+
+/* ENVELOPE */
+.envelope{
+  margin:30px auto; width:90%; max-width:400px; height:250px;
+  background:#ffdede; border-radius:15px;
+  box-shadow:0 0 25px rgba(255,182,193,0.6);
+}
+.letter{
+  margin:10px; background:#fff8f0; padding:20px; border-radius:10px;
+  font-family:'Dancing Script', cursive; color:#333; line-height:1.6;
+}
+
+/* FADE */
+@keyframes fade{from{opacity:0; transform:translateY(15px);} to{opacity:1; transform:translateY(0);}}
+
+/* RESPONSIVE */
+@media(max-width:400px){
+  .letter{font-size:14px;}
+  .breathe-animation{width:100px;height:100px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-gradient"></div>
+<div class="bg-blobs"><span></span><span></span><span></span></div>
+<div class="bg-noise"></div>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" src="apocalypse.mp3" loop></audio>
+
+<div class="container">
+
+<!-- SCREEN 1 -->
+<section class="screen active">
+  <h1>Hey 🌙</h1>
+  <p>I made this just for you.<br>Just a simple way to comfort you baby ⁠♡</p>
+  <button onclick="nextScreen()">Continue</button>
+</section>
+
+<!-- SCREEN 2 -->
+<section class="screen">
+  <p>Kalau hari ni rasa berat,<br>it’s okay.</p>
+  <p>You don’t have to be strong every day >ᴗ< .</p>
+  <button onclick="nextScreen()">Next</button>
+</section>
+
+<!-- SCREEN 3 -->
+<section class="screen">
+  <h2>Bad day?</h2>
+  <p>Pause sekejap. Breathe slowly.</p>
+  <div class="breathe-animation">
+    <div class="circle"></div>
+    <div class="breath-text">In…</div>
+  </div>
+  <button onclick="nextScreen()">Continue</button>
+</section>
+
+<!-- SCREEN 4 -->
+<section class="screen">
+  <h2>Take a little break 😄</h2>
+  <video class="fun-video" src="funny.mp4" autoplay muted loop></video>
+  <p class="soft-note">Laughter helps lighten the mood!</p>
+  <button onclick="nextScreen()">Continue</button>
+</section>
+
+<!-- SCREEN 5 (FULL AYAT KEKAL) -->
+<section class="screen" style="position:relative;">
+
+<div class="heart-bg">
+  <div class="heart" style="left:5%;animation-duration:8s"></div>
+  <div class="heart" style="left:25%;animation-duration:10s"></div>
+  <div class="heart" style="left:45%;animation-duration:12s"></div>
+  <div class="heart" style="left:65%;animation-duration:9s"></div>
+  <div class="heart" style="left:85%;animation-duration:11s"></div>
+</div>
+
+<div class="sparkle" style="top:15%;left:20%"></div>
+<div class="sparkle" style="top:40%;left:70%"></div>
+<div class="sparkle" style="top:70%;left:30%"></div>
+
+<div class="envelope">
+  <div class="letter">
+    <p>I’m here for you, no matter what.</p>
+    <p>You don’t have to go through this alone 🤍.</p>
+    <p>I’m proud of you for handling this.</p>
+    <p>Every time things get hard, remember how strong you’ve been before.</p>
+    <p>Take your time, it’s okay to rest.</p>
+    <p>You matter, and I care about you.</p>
+  </div>
+</div>
+
+<p class="soft-note">— just a gentle reminder that you’re not alone</p>
+
+<pre style="font-family:'Courier New', monospace; text-align:center; color:#ffb6c1; line-height:1.1; font-size:14px; margin-top:10px;">
+. 🌸🌸           🌸🌸
+🌸🌸🌸🌸🌸🌸🌸
+🌸🌸🌸🌸🌸🌸🌸
+   🌸🌸🌸🌸🌸🌸
+ Λ 🌸🌸🌸🌸🌸
+( ˘ ᵕ ˘ 🌸🌸🌸
+ ヽ  つ＼     ／
+    UU   / 🎀 \
+</pre>
+
+<div style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:15px; flex-wrap:wrap;">
+  <button style="background:linear-gradient(135deg,#ffb6c1,#ff8fb1); color:white; padding:12px 36px; border-radius:30px;" onclick="window.close()">Bye 💖</button>
+  <pre style="font-family:'Courier New', monospace; color:#ffb6c1; line-height:1.1; font-size:14px; margin:0;">
+"My heart! It's fixed!"
+   /)/)
+  ( . .)
+c( づ♡
+  </pre>
+</div>
+
+<script>
+let current=0;
+const screens=document.querySelectorAll('.screen');
+const music=document.getElementById('bgMusic');
+
+function nextScreen(){
+  screens[current].classList.remove('active');
+  current++;
+  if(screens[current]) screens[current].classList.add('active');
+}
+
+/* breathing text */
+const breath=document.querySelector('.breath-text');
+if(breath){
+  let inhale=true;
+  setInterval(()=>{breath.textContent=inhale?"In…":"Out…"; inhale=!inhale;},2000);
+}
+
+/* 🔥 AUTO PLAY MUSIC ON FIRST CLICK 🔥 */
+document.addEventListener('click',()=>{
+  if(music.paused){
+    music.play().catch(()=>{});
+  }
+},{once:true});
+</script>
+
+</body>
+</html>
